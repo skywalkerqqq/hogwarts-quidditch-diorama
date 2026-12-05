@@ -1,0 +1,13 @@
+# Local browser profiles used during QA — never publish
+work/chrome-prof*/
+work/chrome-qa/
+
+# QA artifacts
+work/*.log
+work/shot*.png
+work/crop*.png
+work/app.backup.js
+
+# Editor / OS noise
+.DS_Store
+*.log

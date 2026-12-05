@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hogwarts Quidditch — Pixel Diorama</title>
+<style>
+  :root {
+    --ink: #2f4547;
+    --ink-soft: #5c6f6b;
+    --bg: #f7f4ed;
+    --gold: #c99a45;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #scene {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    background: var(--bg);
+    outline: none;
+    cursor: default;
+    touch-action: none;
+  }
+  .poster {
+    position: fixed;
+    top: 30px;
+    left: 36px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+    color: var(--ink);
+  }
+  .poster .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Courier New", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.34em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .poster .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .poster h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .poster .sub {
+    margin-top: 9px;
+    font-family: "Courier New", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+  }
+  .poster .sub .dot {
+    color: var(--gold);
+    padding: 0 6px;
+  }
+  .footer {
+    position: fixed;
+    right: 32px;
+    bottom: 26px;
+    font-family: "Courier New", ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    opacity: 0.72;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+  }
+  @media (max-width: 720px) {
+    .poster { top: 20px; left: 20px; }
+    .poster h1 { font-size: 17px; }
+    .poster .eyebrow, .poster .sub { font-size: 8px; letter-spacing: 0.24em; }
+    .footer { right: 18px; bottom: 16px; font-size: 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="eyebrow">Hogwarts School of Witchcraft &amp; Wizardry</div>
+    <h1>Quidditch Cup</h1>
+    <div class="sub">Gryffindor <span class="dot">×</span> Slytherin<span class="dot">·</span>Seeker Sweep</div>
+  </div>
+  <div id="stage">
+    <canvas id="scene" width="480" height="300" aria-label="A pixel-art 3D diorama of the Hogwarts Quidditch pitch"></canvas>
+  </div>
+  <div class="footer">Pixel diorama · Orthographic · Three.js</div>
+
+<script>/*__THREE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
